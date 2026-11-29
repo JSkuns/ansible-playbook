@@ -1,0 +1,11 @@
+---
+vector_version: "0.34.1"
+vector_bin_path: "/usr/local/bin/vector"
+vector_config_dir: "/etc/vector"
+vector_dependencies:
+  - ca-certificates
+  - curl
+clickhouse_host: "127.0.0.1"
+clickhouse_port: "8123"
+clickhouse_database: "logs"
+clickhouse_table: "logs"

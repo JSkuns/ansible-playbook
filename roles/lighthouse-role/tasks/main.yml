@@ -1,0 +1,54 @@
+---
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Create Lighthouse directory
+  file:
+    path: /var/www/lighthouse
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+- name: Download Lighthouse archive
+  get_url:
+    url: "{{ lighthouse_download_url }}"
+    dest: /tmp/lighthouse.zip
+    mode: '0644'
+
+- name: Extract Lighthouse archive
+  unarchive:
+    src: /tmp/lighthouse.zip
+    dest: /tmp/
+    remote_src: yes
+
+- name: Copy Lighthouse files to web root
+  copy:
+    src: /tmp/lighthouse-master/
+    dest: /var/www/lighthouse/
+    remote_src: yes
+    owner: www-data
+    group: www-data
+
+- name: Template Nginx config
+  template:
+    src: lighthouse.conf.j2
+    dest: /etc/nginx/sites-available/lighthouse
+    mode: '0644'
+  notify: Restart Nginx
+
+- name: Enable Nginx site
+  file:
+    src: /etc/nginx/sites-available/lighthouse
+    dest: /etc/nginx/sites-enabled/lighthouse
+    state: link
+  notify: Restart Nginx
+
+- name: Start and enable Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes

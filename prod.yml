@@ -1,0 +1,23 @@
+---
+all:
+  hosts:
+    clickhouse-01:
+      ansible_host: <CLICKHOUSE_IP>
+      ansible_user: yc-user
+    vector-01:
+      ansible_host: <VECTOR_IP>
+      ansible_user: yc-user
+    lighthouse-01:
+      ansible_host: <LIGHTHOUSE_IP>
+      ansible_user: yc-user
+
+  children:
+    clickhouse:
+      hosts:
+        clickhouse-01:
+    vector:
+      hosts:
+        vector-01:
+    lighthouse:
+      hosts:
+        lighthouse-01:
